@@ -50,9 +50,22 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 | `npm run build` | Creates the production build in `dist` |
 | `npm run lint` | Checks the code for problems |
 
+## Put it online
+
+The app is a static site, so it runs on Cloudflare Pages without a server.
+
+| Cloudflare Pages setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Environment variables | `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` |
+
+After the first deployment, set the Site URL in Supabase to the new address, and add `http://localhost:5173` to the Redirect URLs so email links still work locally.
+
 ## Security
 
 - Row Level Security rules in `supabase/schema.sql` limit each user to their own rows.
+- `public/_headers` stops other websites from embedding the app, which protects the login page.
 - The app uses only the publishable key, which is meant to be visible in a browser. Secret keys never go in this project.
 
 ## Project structure
