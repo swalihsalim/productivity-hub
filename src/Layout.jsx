@@ -24,7 +24,7 @@ const phoneLink = ({ isActive }) =>
 export default function Layout() {
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
-      <aside className="hidden md:block w-60 p-6 bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800">
+      <aside className="hidden md:block w-60 shrink-0 p-6 bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800">
         <h1 className="text-xl font-bold mb-8 text-slate-900 dark:text-white">Productivity Hub</h1>
         <nav className="space-y-1">
           {navItems.map((item) => (
@@ -36,7 +36,7 @@ export default function Layout() {
       </aside>
 
       {/* The extra bottom padding keeps content clear of the phone menu */}
-      <main className="flex-1 p-6 pb-24 md:p-10">
+      <main className="min-w-0 flex-1 p-6 pb-24 md:p-10">
         <Outlet />
       </main>
 

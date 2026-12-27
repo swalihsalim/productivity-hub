@@ -2,19 +2,21 @@
 
 A web app for students to keep tasks, timetable and deadlines in one place.
 
-**Status:** in development. The dashboard is a static layout with sample data.
+**Status:** in development. The Tasks screen works and saves to the browser. The dashboard still shows sample data.
 
 ## Features
 
 **Working now**
 
 - Dashboard layout with a sidebar, stat cards and a task list
+- Tasks: add, edit, complete, delete, and filter by status or priority
 - Light, dark and auto themes, with the choice saved in the browser
 - Navigation with a separate address for each screen, and a bottom menu on phones
 
 **Planned**
 
-- Tasks, Timetable and Deadlines screens
+- Dashboard figures calculated from real tasks
+- Timetable and Deadlines screens
 - User accounts with Supabase Auth
 - PostgreSQL database with Row Level Security, so each user can access only their own data
 - Deployment on Cloudflare Pages
@@ -50,6 +52,10 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 | `src/Layout.jsx` | Sidebar, phone menu and page frame |
 | `src/PageHeader.jsx` | Title and theme buttons at the top of each screen |
 | `src/pages/` | One file per screen |
+| `src/TaskForm.jsx` | Form for adding and editing a task |
+| `src/TaskRow.jsx` | One task in the list |
+| `src/useTasks.js` | Reads and saves tasks |
+| `src/dates.js` | Date helpers, such as "Today" and overdue checks |
 | `src/styles.js` | Styles shared between screens |
 | `src/ThemeToggle.jsx` | Light, dark and auto buttons |
 | `src/useTheme.js` | Applies and saves the theme |
