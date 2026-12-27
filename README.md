@@ -2,7 +2,7 @@
 
 A web app for students to keep tasks, timetable and deadlines in one place.
 
-**Live site:** https://productivity-hub.swalihsalim25.workers.dev
+**Live site:** https://productivity-hub.swalihsalim25.workers.dev (click **Try the demo**, no account needed)
 
 **Status:** working and online. New sign ups are limited until an email service is added, because Supabase's built-in one only sends to the project's team.
 
@@ -10,6 +10,7 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 
 **Working now**
 
+- Demo with sample data that runs in the browser, without an account
 - Accounts: sign up with email confirmation, log in, log out and password reset
 - Data saved in PostgreSQL, with Row Level Security so each user can access only their own
 - Dashboard with figures and an upcoming list calculated from your tasks and deadlines
@@ -77,7 +78,7 @@ After the first deployment, set the Site URL in Supabase to the new address, and
 
 | File | Purpose |
 |---|---|
-| `src/App.jsx` | Shows the login screen, or the screen for the current address |
+| `src/App.jsx` | Chooses between login, demo and the user's account, and matches addresses to screens |
 | `src/supabase.js` | Connects to Supabase and reads email links |
 | `src/AuthCard.jsx`, `src/PasswordField.jsx`, `src/authErrors.js` | Shared parts of the login and password screens |
 | `src/useSession.js` | Tracks who is logged in |
@@ -90,6 +91,7 @@ After the first deployment, set the Site URL in Supabase to the new address, and
 | `src/DeadlineForm.jsx` | Form for adding and editing a deadline |
 | `src/RowActions.jsx` | Edit and Delete buttons |
 | `src/DataProvider.jsx`, `src/dataContext.js` | Load the user's data once and share it with every screen |
+| `src/DemoProvider.jsx`, `src/demoData.js` | The demo and its sample data |
 | `src/useTable.js` | Loads one database table and saves changes to it |
 | `src/rows.js` | Converts between database rows and app items |
 | `src/useTasks.js`, `src/useClasses.js`, `src/useDeadlines.js` | Give screens each kind of data |

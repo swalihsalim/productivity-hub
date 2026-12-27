@@ -26,7 +26,7 @@ const phoneLink = ({ isActive }) =>
   }`
 
 export default function Layout() {
-  const { loaded, loadFailed, reload } = useContext(DataContext)
+  const { loaded, loadFailed, reload, isDemo } = useContext(DataContext)
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
@@ -43,6 +43,11 @@ export default function Layout() {
 
       {/* The extra bottom padding keeps content clear of the phone menu */}
       <main className="min-w-0 flex-1 p-6 pb-24 md:p-10">
+        {isDemo && (
+          <p className="mb-6 rounded-lg bg-indigo-100 px-4 py-3 text-sm text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-200">
+            You are using the demo. Try anything you like: changes are not saved, and refreshing starts again.
+          </p>
+        )}
         {loaded && <Outlet />}
         {!loaded && !loadFailed && <p className={muted}>Loading your data</p>}
         {loadFailed && (

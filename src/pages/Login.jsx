@@ -24,7 +24,7 @@ function sendRequest(mode, { name, email, password }) {
   return supabase.auth.signInWithPassword({ email, password })
 }
 
-export default function Login() {
+export default function Login({ onTryDemo }) {
   const [mode, setMode] = useState('login')
   const [values, setValues] = useState({ name: '', email: '', password: '' })
   const [error, setError] = useState(emailLinkFailed ? 'That email link is invalid or has expired.' : '')
@@ -129,6 +129,15 @@ export default function Login() {
               Create an account
             </button>
           </p>
+          <div className="mt-5 border-t border-slate-200 pt-5 dark:border-slate-800">
+            <button
+              onClick={onTryDemo}
+              className="w-full rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              Try the demo
+            </button>
+            <p className="mt-2">No account needed</p>
+          </div>
         </div>
       ) : (
         <p className={`mt-5 text-center text-sm ${muted}`}>
