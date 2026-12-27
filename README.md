@@ -2,7 +2,9 @@
 
 A web app for students to keep tasks, timetable and deadlines in one place.
 
-**Status:** in development. Accounts and all four screens work, and data is saved to each user's account. It is not online yet.
+**Live site:** https://productivity-hub.swalihsalim25.workers.dev
+
+**Status:** working and online. New sign ups are limited until an email service is added, because Supabase's built-in one only sends to the project's team.
 
 ## Features
 
@@ -19,7 +21,7 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 
 **Planned**
 
-- Deployment on Cloudflare
+- Email service, so anyone can sign up
 
 ## Built with
 
@@ -27,6 +29,7 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 - React Router
 - Tailwind CSS v4
 - Supabase (accounts and database)
+- Cloudflare Workers (hosting)
 
 ## Run it locally
 
