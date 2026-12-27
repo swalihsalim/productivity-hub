@@ -2,7 +2,7 @@
 
 A web app for students to keep tasks, timetable and deadlines in one place.
 
-**Status:** in development. All four screens work, and data is saved in the browser. Accounts and an online database come next.
+**Status:** in development. All four screens work, and data is saved in the browser. The database design is ready, and connecting the app to it comes next.
 
 ## Features
 
@@ -44,6 +44,10 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 | `npm run build` | Creates the production build in `dist` |
 | `npm run lint` | Checks the code for problems |
 
+## Database
+
+`supabase/schema.sql` creates the tables and their Row Level Security rules. To set it up, create a project on [Supabase](https://supabase.com), paste the file into the SQL Editor and run it once. The app doesn't use the database yet.
+
 ## Project structure
 
 | File | Purpose |
@@ -67,3 +71,4 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 | `src/ThemeToggle.jsx` | Light, dark and auto buttons |
 | `src/useTheme.js` | Applies and saves the theme |
 | `src/index.css` | Tailwind setup and the dark mode rule |
+| `supabase/schema.sql` | Database tables and security rules |
