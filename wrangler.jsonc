@@ -1,0 +1,10 @@
+{
+  // Tells Cloudflare to serve the built files in dist
+  "name": "productivity-hub",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // Addresses like /tasks are screens, not files, so send them all to the app
+    "not_found_handling": "single-page-application"
+  }
+}

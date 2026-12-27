@@ -19,7 +19,7 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 
 **Planned**
 
-- Deployment on Cloudflare Pages
+- Deployment on Cloudflare
 
 ## Built with
 
@@ -52,13 +52,15 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 
 ## Put it online
 
-The app is a static site, so it runs on Cloudflare Pages without a server.
+The app is a static site, hosted on Cloudflare Workers. `wrangler.jsonc` tells Cloudflare which files to serve. Connect the GitHub repository in Cloudflare, then use these settings:
 
-| Cloudflare Pages setting | Value |
+| Cloudflare setting | Value |
 |---|---|
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Environment variables | `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` |
+| Deploy command | `npx wrangler deploy` |
+| Build variables and secrets | `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` |
+
+The two values must be build variables. Cloudflare's other "Variables and Secrets" section is not visible to the build.
 
 After the first deployment, set the Site URL in Supabase to the new address, and add `http://localhost:5173` to the Redirect URLs so email links still work locally.
 
@@ -98,3 +100,4 @@ After the first deployment, set the Site URL in Supabase to the new address, and
 | `src/useTheme.js` | Applies and saves the theme |
 | `src/index.css` | Tailwind setup and the dark mode rule |
 | `supabase/schema.sql` | Database tables and security rules |
+| `wrangler.jsonc` | Cloudflare hosting settings |
