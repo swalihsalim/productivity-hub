@@ -1,23 +1,33 @@
 import { useState } from 'react'
-import ThemeToggle from '../ThemeToggle'
-import { card, field, muted, primaryButton } from '../styles'
-import { supabase } from '../supabase'
+import AuthCard from '../AuthCard'
+import PasswordField from '../PasswordField'
+import { explainAuthError } from '../authErrors'
+import { field, muted, primaryButton } from '../styles'
+import { emailLinkFailed, supabase } from '../supabase'
 
-// An expired or already used email link comes back with an error in the address
-const linkFailed = new URLSearchParams(window.location.hash.slice(1)).has('error')
+const modes = {
+  login: { title: 'Log in', button: 'Log in' },
+  signup: { title: 'Create an account', button: 'Sign up' },
+  reset: { title: 'Reset your password', button: 'Send reset link' },
+}
 
-function explain(error) {
-  if (error.code === 'invalid_credentials') return 'The email or password is incorrect.'
-  if (error.code === 'email_not_confirmed') return 'Confirm your email first, using the link we sent you.'
-  if (error.code === 'over_email_send_rate_limit') return 'Too many emails sent. Wait a while and try again.'
-  if (error.name === 'AuthRetryableFetchError') return 'Could not reach the server. Check your connection and try again.'
-  return error.message
+const linkButton = 'font-medium text-indigo-600 hover:underline dark:text-indigo-400'
+
+// Sends the request for the current mode. Email links bring the user back to this site.
+function sendRequest(mode, { name, email, password }) {
+  const returnTo = window.location.origin
+  if (mode === 'signup') {
+    const options = { data: { name: name.trim() }, emailRedirectTo: returnTo }
+    return supabase.auth.signUp({ email, password, options })
+  }
+  if (mode === 'reset') return supabase.auth.resetPasswordForEmail(email, { redirectTo: returnTo })
+  return supabase.auth.signInWithPassword({ email, password })
 }
 
 export default function Login() {
-  const [isSignUp, setIsSignUp] = useState(false)
+  const [mode, setMode] = useState('login')
   const [values, setValues] = useState({ name: '', email: '', password: '' })
-  const [error, setError] = useState(linkFailed ? 'That email link is invalid or has expired.' : '')
+  const [error, setError] = useState(emailLinkFailed ? 'That email link is invalid or has expired.' : '')
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -25,8 +35,8 @@ export default function Login() {
     setValues({ ...values, [event.target.name]: event.target.value })
   }
 
-  function switchMode() {
-    setIsSignUp(!isSignUp)
+  function switchTo(newMode) {
+    setMode(newMode)
     setError('')
     setNotice('')
   }
@@ -36,103 +46,98 @@ export default function Login() {
     setBusy(true)
     setError('')
     setNotice('')
-
-    const { email, password } = values
-    const { data, error } = isSignUp
-      ? await supabase.auth.signUp({
-          email,
-          password,
-          options: { data: { name: values.name.trim() }, emailRedirectTo: window.location.origin },
-        })
-      : await supabase.auth.signInWithPassword({ email, password })
-
+    const { data, error } = await sendRequest(mode, values)
     setBusy(false)
+
     if (error) {
-      setError(explain(error))
-    } else if (!data.session) {
-      // Supabase does not reveal whether an email is already registered
+      setError(explainAuthError(error))
+      return
+    }
+
+    // These messages do not reveal whether an email is registered
+    if (mode === 'signup' && !data.session) {
+      switchTo('login')
       setValues({ ...values, password: '' })
-      setIsSignUp(false)
       setNotice('Check your email for a confirmation link. If you already have an account, log in below.')
+    } else if (mode === 'reset') {
+      switchTo('login')
+      setNotice('If that email has an account, a link to reset the password is on its way.')
     }
     // After a successful log in, useSession notices and App shows the dashboard
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-slate-50 p-6 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Productivity Hub</h1>
+    <AuthCard title={modes[mode].title}>
+      {notice && (
+        <p role="status" className="mb-4 text-sm text-emerald-700 dark:text-emerald-300">
+          {notice}
+        </p>
+      )}
 
-      <main className={`${card} w-full max-w-sm p-6`}>
-        <h2 className="mb-5 text-lg font-semibold">{isSignUp ? 'Create an account' : 'Log in'}</h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {mode === 'signup' && (
+          <label className="block text-sm font-medium">
+            Name
+            <input
+              name="name"
+              value={values.name}
+              onChange={handleChange}
+              autoComplete="given-name"
+              maxLength={40}
+              required
+              className={field}
+            />
+          </label>
+        )}
+        <label className="block text-sm font-medium">
+          Email
+          <input
+            type="email"
+            name="email"
+            value={values.email}
+            onChange={handleChange}
+            autoComplete="email"
+            required
+            className={field}
+          />
+        </label>
+        {mode !== 'reset' && (
+          <PasswordField label="Password" value={values.password} onChange={handleChange} isNew={mode === 'signup'} />
+        )}
 
-        {notice && (
-          <p role="status" className="mb-4 text-sm text-emerald-700 dark:text-emerald-300">
-            {notice}
+        {error && (
+          <p role="alert" className="text-sm text-rose-600 dark:text-rose-400">
+            {error}
           </p>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {isSignUp && (
-            <label className="block text-sm font-medium">
-              Name
-              <input
-                name="name"
-                value={values.name}
-                onChange={handleChange}
-                autoComplete="given-name"
-                maxLength={40}
-                required
-                className={field}
-              />
-            </label>
-          )}
-          <label className="block text-sm font-medium">
-            Email
-            <input
-              type="email"
-              name="email"
-              value={values.email}
-              onChange={handleChange}
-              autoComplete="email"
-              required
-              className={field}
-            />
-          </label>
-          <label className="block text-sm font-medium">
-            Password
-            <input
-              type="password"
-              name="password"
-              value={values.password}
-              onChange={handleChange}
-              autoComplete={isSignUp ? 'new-password' : 'current-password'}
-              minLength={isSignUp ? 8 : undefined}
-              required
-              className={field}
-            />
-            {isSignUp && <span className={`mt-1 block font-normal ${muted}`}>At least 8 characters</span>}
-          </label>
+        <button type="submit" disabled={busy} className={`${primaryButton} w-full disabled:opacity-60`}>
+          {busy ? 'Please wait' : modes[mode].button}
+        </button>
+      </form>
 
-          {error && (
-            <p role="alert" className="text-sm text-rose-600 dark:text-rose-400">
-              {error}
-            </p>
-          )}
-
-          <button type="submit" disabled={busy} className={`${primaryButton} w-full disabled:opacity-60`}>
-            {busy ? 'Please wait' : isSignUp ? 'Sign up' : 'Log in'}
-          </button>
-        </form>
-
+      {mode === 'login' ? (
+        <div className={`mt-5 space-y-2 text-center text-sm ${muted}`}>
+          <p>
+            <button onClick={() => switchTo('reset')} className={linkButton}>
+              Forgot your password?
+            </button>
+          </p>
+          <p>
+            New here?{' '}
+            <button onClick={() => switchTo('signup')} className={linkButton}>
+              Create an account
+            </button>
+          </p>
+        </div>
+      ) : (
         <p className={`mt-5 text-center text-sm ${muted}`}>
-          {isSignUp ? 'Already have an account?' : 'New here?'}{' '}
-          <button onClick={switchMode} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
-            {isSignUp ? 'Log in' : 'Create an account'}
+          {mode === 'signup' && 'Already have an account? '}
+          <button onClick={() => switchTo('login')} className={linkButton}>
+            {mode === 'signup' ? 'Log in' : 'Back to log in'}
           </button>
         </p>
-      </main>
-
-      <ThemeToggle />
-    </div>
+      )}
+    </AuthCard>
   )
 }

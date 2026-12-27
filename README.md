@@ -8,7 +8,7 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 
 **Working now**
 
-- Accounts: sign up with email confirmation, log in and log out
+- Accounts: sign up with email confirmation, log in, log out and password reset
 - Data saved in PostgreSQL, with Row Level Security so each user can access only their own
 - Dashboard with figures and an upcoming list calculated from your tasks and deadlines
 - Tasks: add, edit, complete, delete, and filter by status or priority
@@ -19,7 +19,6 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 
 **Planned**
 
-- Password reset
 - Deployment on Cloudflare Pages
 
 ## Built with
@@ -61,7 +60,8 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 | File | Purpose |
 |---|---|
 | `src/App.jsx` | Shows the login screen, or the screen for the current address |
-| `src/supabase.js` | Connects to Supabase |
+| `src/supabase.js` | Connects to Supabase and reads email links |
+| `src/AuthCard.jsx`, `src/PasswordField.jsx`, `src/authErrors.js` | Shared parts of the login and password screens |
 | `src/useSession.js` | Tracks who is logged in |
 | `src/Layout.jsx` | Sidebar, phone menu and page frame |
 | `src/PageHeader.jsx` | Title, theme buttons and log out at the top of each screen |
