@@ -2,21 +2,21 @@
 
 A web app for students to keep tasks, timetable and deadlines in one place.
 
-**Status:** in development. The dashboard, Tasks and Timetable screens work, and data is saved in the browser. The "Upcoming deadlines" figure is still a sample.
+**Status:** in development. All four screens work, and data is saved in the browser. Accounts and an online database come next.
 
 ## Features
 
 **Working now**
 
-- Dashboard with figures and an upcoming list calculated from your tasks
+- Dashboard with figures and an upcoming list calculated from your tasks and deadlines
 - Tasks: add, edit, complete, delete, and filter by status or priority
 - Timetable: classes laid out by day, with a warning when two overlap
+- Deadlines: exams and submissions with the days left, nearest first
 - Light, dark and auto themes, with the choice saved in the browser
 - Navigation with a separate address for each screen, and a bottom menu on phones
 
 **Planned**
 
-- Deadlines screen
 - User accounts with Supabase Auth
 - PostgreSQL database with Row Level Security, so each user can access only their own data
 - Deployment on Cloudflare Pages
@@ -55,9 +55,11 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 | `src/TaskForm.jsx` | Form for adding and editing a task |
 | `src/TaskRow.jsx` | One task in the list |
 | `src/ClassForm.jsx` | Form for adding and editing a class |
+| `src/DeadlineForm.jsx` | Form for adding and editing a deadline |
 | `src/RowActions.jsx` | Edit and Delete buttons |
 | `src/useSavedList.js` | Reads and saves data in the browser |
-| `src/useTasks.js`, `src/useClasses.js` | Tasks and classes, built on `useSavedList` |
+| `src/useTasks.js`, `src/useClasses.js`, `src/useDeadlines.js` | One per kind of data, built on `useSavedList` |
+| `src/useAddEdit.js` | Tracks which form is open |
 | `src/timetable.js` | Day names and the overlap check |
 | `src/compareTasks.js` | The order tasks are listed in |
 | `src/dates.js` | Date helpers, such as "Today" and overdue checks |

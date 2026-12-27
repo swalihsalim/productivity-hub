@@ -1,14 +1,16 @@
 import { Link } from 'react-router'
 import PageHeader from '../PageHeader'
 import { compareTasks } from '../compareTasks'
-import { dayFromToday, formatDue, greeting, isCompletedThisWeek, isOverdue } from '../dates'
+import { dayFromToday, daysUntil, formatDue, greeting, isCompletedThisWeek, isOverdue } from '../dates'
 import { card, muted, primaryButton, priorityStyle } from '../styles'
+import { useDeadlines } from '../useDeadlines'
 import { useTasks } from '../useTasks'
 
 const LIST_LIMIT = 5
 
 export default function Dashboard() {
   const { tasks } = useTasks()
+  const { deadlines } = useDeadlines()
 
   const unfinished = tasks.filter((task) => !task.completedAt).sort(compareTasks)
   const upcoming = unfinished.slice(0, LIST_LIMIT)
@@ -20,8 +22,11 @@ export default function Dashboard() {
       color: 'bg-indigo-500',
     },
     { label: 'Completed this week', value: tasks.filter(isCompletedThisWeek).length, color: 'bg-emerald-500' },
-    // Sample value until the Deadlines screen exists
-    { label: 'Upcoming deadlines (sample)', value: 3, color: 'bg-amber-500' },
+    {
+      label: 'Upcoming deadlines',
+      value: deadlines.filter((d) => daysUntil(d.date) >= 0).length,
+      color: 'bg-amber-500',
+    },
     { label: 'Overdue', value: tasks.filter(isOverdue).length, color: 'bg-rose-500' },
   ]
 

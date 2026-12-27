@@ -1,20 +1,15 @@
-import { useState } from 'react'
-import { useSearchParams } from 'react-router'
 import ClassForm from '../ClassForm'
 import PageHeader from '../PageHeader'
 import RowActions from '../RowActions'
 import { currentWeekday, formatTime } from '../dates'
 import { card, muted, primaryButton } from '../styles'
 import { dayNames, findOverlaps } from '../timetable'
+import { useAddEdit } from '../useAddEdit'
 import { useClasses } from '../useClasses'
 
 export default function Timetable() {
   const { classes, addClass, updateClass, deleteClass } = useClasses()
-  const [editingId, setEditingId] = useState(null)
-
-  // The add form is open when the address is /timetable?add=1
-  const [searchParams, setSearchParams] = useSearchParams()
-  const adding = searchParams.has('add')
+  const { adding, openAddForm, closeAddForm, editingId, startEditing, stopEditing } = useAddEdit()
 
   // Saturday and Sunday appear only when they have classes
   const days = dayNames
@@ -25,28 +20,14 @@ export default function Timetable() {
     }))
     .filter((day) => day.number <= 5 || day.classes.length > 0)
 
-  function openAddForm() {
-    setEditingId(null)
-    setSearchParams({ add: '1' })
-  }
-
-  function closeAddForm() {
-    setSearchParams({}, { replace: true })
-  }
-
   function handleAdd(values) {
     addClass(values)
     closeAddForm()
   }
 
-  function handleEdit(id) {
-    if (adding) closeAddForm()
-    setEditingId(id)
-  }
-
   function handleUpdate(id, values) {
     updateClass(id, values)
-    setEditingId(null)
+    stopEditing()
   }
 
   return (
@@ -88,7 +69,7 @@ export default function Timetable() {
                         item={c}
                         classes={classes}
                         onSave={(values) => handleUpdate(c.id, values)}
-                        onCancel={() => setEditingId(null)}
+                        onCancel={stopEditing}
                       />
                     ) : (
                       <div className="flex items-center gap-3 p-5">
@@ -104,7 +85,7 @@ export default function Timetable() {
                             </p>
                           )}
                         </div>
-                        <RowActions name={c.subject} onEdit={() => handleEdit(c.id)} onDelete={() => deleteClass(c.id)} />
+                        <RowActions name={c.subject} onEdit={() => startEditing(c.id)} onDelete={() => deleteClass(c.id)} />
                       </div>
                     )}
                   </li>

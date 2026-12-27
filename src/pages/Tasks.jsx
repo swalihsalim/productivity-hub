@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router'
 import PageHeader from '../PageHeader'
 import TaskForm from '../TaskForm'
 import TaskRow from '../TaskRow'
 import { compareTasks } from '../compareTasks'
 import { isOverdue } from '../dates'
 import { card, muted, primaryButton } from '../styles'
+import { useAddEdit } from '../useAddEdit'
 import { useTasks } from '../useTasks'
 
 const filters = [
@@ -19,24 +19,11 @@ export default function Tasks() {
   const { tasks, addTask, updateTask, deleteTask } = useTasks()
   const [filter, setFilter] = useState('All')
   const [priority, setPriority] = useState('Any')
-  const [editingId, setEditingId] = useState(null)
-
-  // The add form is open when the address is /tasks?add=1, so the dashboard can link to it
-  const [searchParams, setSearchParams] = useSearchParams()
-  const adding = searchParams.has('add')
+  const { adding, openAddForm, closeAddForm, editingId, startEditing, stopEditing } = useAddEdit()
 
   const matchesPriority = (task) => priority === 'Any' || task.priority === priority
   const { test } = filters.find((f) => f.label === filter)
   const visible = tasks.filter((task) => test(task) && matchesPriority(task)).sort(compareTasks)
-
-  function openAddForm() {
-    setEditingId(null)
-    setSearchParams({ add: '1' })
-  }
-
-  function closeAddForm() {
-    setSearchParams({}, { replace: true })
-  }
 
   function handleAdd(values) {
     addTask(values)
@@ -46,14 +33,9 @@ export default function Tasks() {
     closeAddForm()
   }
 
-  function handleEdit(id) {
-    if (adding) closeAddForm()
-    setEditingId(id)
-  }
-
   function handleUpdate(id, values) {
     updateTask(id, values)
-    setEditingId(null)
+    stopEditing()
   }
 
   function handleToggle(task) {
@@ -119,13 +101,13 @@ export default function Tasks() {
                   <TaskForm
                     task={task}
                     onSave={(values) => handleUpdate(task.id, values)}
-                    onCancel={() => setEditingId(null)}
+                    onCancel={stopEditing}
                   />
                 ) : (
                   <TaskRow
                     task={task}
                     onToggle={() => handleToggle(task)}
-                    onEdit={() => handleEdit(task.id)}
+                    onEdit={() => startEditing(task.id)}
                     onDelete={() => deleteTask(task.id)}
                   />
                 )}

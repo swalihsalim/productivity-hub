@@ -23,16 +23,34 @@ export function isCompletedThisWeek(task) {
   return toDateText(new Date(task.completedAt)) >= dayFromToday(-daysSinceMonday)
 }
 
+// Example: 'Wed 30 Dec', with the year added when it is not this year
+export function formatDate(dateText) {
+  const [year, month, day] = dateText.split('-').map(Number)
+  const options = { weekday: 'short', day: 'numeric', month: 'short' }
+  if (year !== new Date().getFullYear()) options.year = 'numeric'
+  return new Date(year, month - 1, day).toLocaleDateString('en-GB', options)
+}
+
 export function formatDue(due) {
   if (due === '') return 'No date'
   if (due === dayFromToday(0)) return 'Today'
   if (due === dayFromToday(1)) return 'Tomorrow'
   if (due === dayFromToday(-1)) return 'Yesterday'
+  return formatDate(due)
+}
 
-  const [year, month, day] = due.split('-').map(Number)
-  const options = { weekday: 'short', day: 'numeric', month: 'short' }
-  if (year !== new Date().getFullYear()) options.year = 'numeric'
-  return new Date(year, month - 1, day).toLocaleDateString('en-GB', options)
+// Date.parse reads both dates as midnight UTC, so every day is exactly 24 hours apart
+export function daysUntil(dateText) {
+  const msPerDay = 24 * 60 * 60 * 1000
+  return (Date.parse(dateText) - Date.parse(dayFromToday(0))) / msPerDay
+}
+
+export function formatDaysLeft(dateText) {
+  const days = daysUntil(dateText)
+  if (days === 0) return 'Today'
+  if (days === 1) return 'Tomorrow'
+  if (days === -1) return 'Yesterday'
+  return days > 0 ? `${days} days left` : `${-days} days ago`
 }
 
 // Monday is 1 and Sunday is 7
