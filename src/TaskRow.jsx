@@ -1,14 +1,8 @@
-import { useState } from 'react'
+import RowActions from './RowActions'
 import { formatDue, isOverdue } from './dates'
 import { muted, priorityStyle } from './styles'
 
-const textButton =
-  'rounded-md px-2 py-1 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
-const dangerButton =
-  'rounded-md px-2 py-1 text-sm font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10'
-
 export default function TaskRow({ task, onToggle, onEdit, onDelete }) {
-  const [confirming, setConfirming] = useState(false)
   const done = task.completedAt !== null
   const overdue = isOverdue(task)
 
@@ -37,29 +31,7 @@ export default function TaskRow({ task, onToggle, onEdit, onDelete }) {
             {formatDue(task.due)}
           </span>
 
-          {confirming ? (
-            <span className="flex items-center gap-1">
-              <button onClick={onDelete} className={dangerButton}>
-                Yes, delete
-              </button>
-              <button onClick={() => setConfirming(false)} className={textButton}>
-                Keep
-              </button>
-            </span>
-          ) : (
-            <span className="flex items-center gap-1">
-              <button onClick={onEdit} aria-label={`Edit "${task.title}"`} className={textButton}>
-                Edit
-              </button>
-              <button
-                onClick={() => setConfirming(true)}
-                aria-label={`Delete "${task.title}"`}
-                className={dangerButton}
-              >
-                Delete
-              </button>
-            </span>
-          )}
+          <RowActions name={task.title} onEdit={onEdit} onDelete={onDelete} />
         </div>
       </div>
     </div>

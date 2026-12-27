@@ -1,10 +1,7 @@
 import { useState } from 'react'
-import { primaryButton } from './styles'
+import { field, primaryButton, secondaryButton } from './styles'
 
 const emptyTask = { title: '', subject: '', priority: 'Medium', due: '' }
-
-const field =
-  'mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal md:text-sm dark:border-slate-700 dark:bg-slate-800 dark:scheme-dark'
 
 // Used for both adding and editing. When editing, task holds the current values.
 export default function TaskForm({ task = emptyTask, onSave, onCancel }) {
@@ -65,11 +62,7 @@ export default function TaskForm({ task = emptyTask, onSave, onCancel }) {
         <button type="submit" className={primaryButton}>
           Save task
         </button>
-        <button
-          type="button"
-          onClick={onCancel}
-          className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
-        >
+        <button type="button" onClick={onCancel} className={secondaryButton}>
           Cancel
         </button>
       </div>

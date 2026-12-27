@@ -34,3 +34,21 @@ export function formatDue(due) {
   if (year !== new Date().getFullYear()) options.year = 'numeric'
   return new Date(year, month - 1, day).toLocaleDateString('en-GB', options)
 }
+
+// Monday is 1 and Sunday is 7
+export function currentWeekday() {
+  return new Date().getDay() || 7
+}
+
+export function greeting() {
+  const hour = new Date().getHours()
+  if (hour >= 5 && hour < 12) return 'Good morning'
+  if (hour >= 12 && hour < 17) return 'Good afternoon'
+  return 'Good evening'
+}
+
+export function formatTime(time) {
+  const [hours, minutes] = time.split(':')
+  const suffix = hours < 12 ? 'am' : 'pm'
+  return `${hours % 12 || 12}:${minutes} ${suffix}`
+}

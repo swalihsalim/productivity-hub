@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import PageHeader from '../PageHeader'
 import { compareTasks } from '../compareTasks'
-import { dayFromToday, formatDue, isCompletedThisWeek, isOverdue } from '../dates'
+import { dayFromToday, formatDue, greeting, isCompletedThisWeek, isOverdue } from '../dates'
 import { card, muted, primaryButton, priorityStyle } from '../styles'
 import { useTasks } from '../useTasks'
 
@@ -27,7 +27,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <PageHeader title="Good evening, Swalih" subtitle="Here's what's on your plate this week." />
+      <PageHeader title={`${greeting()}, Swalih`} subtitle="Here's what's on your plate this week." />
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
         {stats.map((s) => (
