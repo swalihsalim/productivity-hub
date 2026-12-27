@@ -20,14 +20,16 @@ export default function Timetable() {
     }))
     .filter((day) => day.number <= 5 || day.classes.length > 0)
 
-  function handleAdd(values) {
-    addClass(values)
+  // The form stays open if saving fails, so nothing typed is lost
+  async function handleAdd(values) {
+    const saved = await addClass(values)
+    if (!saved) return
     closeAddForm()
   }
 
-  function handleUpdate(id, values) {
-    updateClass(id, values)
-    stopEditing()
+  async function handleUpdate(id, values) {
+    const saved = await updateClass(id, values)
+    if (saved) stopEditing()
   }
 
   return (

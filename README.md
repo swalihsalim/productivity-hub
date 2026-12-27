@@ -2,13 +2,14 @@
 
 A web app for students to keep tasks, timetable and deadlines in one place.
 
-**Status:** in development. Accounts and all four screens work. Tasks, classes and deadlines are still saved in the browser, and moving them to the database comes next.
+**Status:** in development. Accounts and all four screens work, and data is saved to each user's account. It is not online yet.
 
 ## Features
 
 **Working now**
 
 - Accounts: sign up with email confirmation, log in and log out
+- Data saved in PostgreSQL, with Row Level Security so each user can access only their own
 - Dashboard with figures and an upcoming list calculated from your tasks and deadlines
 - Tasks: add, edit, complete, delete, and filter by status or priority
 - Timetable: classes laid out by day, with a warning when two overlap
@@ -18,7 +19,7 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 
 **Planned**
 
-- Saving to a PostgreSQL database with Row Level Security, so each user can access only their own data
+- Password reset
 - Deployment on Cloudflare Pages
 
 ## Built with
@@ -70,8 +71,11 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 | `src/ClassForm.jsx` | Form for adding and editing a class |
 | `src/DeadlineForm.jsx` | Form for adding and editing a deadline |
 | `src/RowActions.jsx` | Edit and Delete buttons |
-| `src/useSavedList.js` | Reads and saves data in the browser |
-| `src/useTasks.js`, `src/useClasses.js`, `src/useDeadlines.js` | One per kind of data, built on `useSavedList` |
+| `src/DataProvider.jsx`, `src/dataContext.js` | Load the user's data once and share it with every screen |
+| `src/useTable.js` | Loads one database table and saves changes to it |
+| `src/rows.js` | Converts between database rows and app items |
+| `src/useTasks.js`, `src/useClasses.js`, `src/useDeadlines.js` | Give screens each kind of data |
+| `src/SaveError.jsx` | Message shown when a change could not be saved |
 | `src/useAddEdit.js` | Tracks which form is open |
 | `src/timetable.js` | Day names and the overlap check |
 | `src/compareTasks.js` | The order tasks are listed in |

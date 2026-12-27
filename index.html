@@ -5,6 +5,12 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Productivity Hub</title>
+    <script>
+      // Set the theme before the page draws, so dark mode does not flash white
+      const theme = localStorage.getItem('theme')
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.classList.toggle('dark', theme === 'dark' || (theme !== 'light' && prefersDark))
+    </script>
   </head>
   <body>
     <div id="root"></div>

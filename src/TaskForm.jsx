@@ -12,19 +12,23 @@ export default function TaskForm({ task = emptyTask, onSave, onCancel }) {
     due: task.due,
   })
   const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
 
   function handleChange(event) {
     setValues({ ...values, [event.target.name]: event.target.value })
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const title = values.title.trim()
     if (title === '') {
       setError('Enter a title for the task.')
       return
     }
-    onSave({ ...values, title, subject: values.subject.trim() })
+    setError('')
+    setSaving(true)
+    await onSave({ ...values, title, subject: values.subject.trim() })
+    setSaving(false)
   }
 
   return (
@@ -59,7 +63,7 @@ export default function TaskForm({ task = emptyTask, onSave, onCancel }) {
       )}
 
       <div className="mt-5 flex gap-3">
-        <button type="submit" className={primaryButton}>
+        <button type="submit" disabled={saving} className={`${primaryButton} disabled:opacity-60`}>
           Save task
         </button>
         <button type="button" onClick={onCancel} className={secondaryButton}>

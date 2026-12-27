@@ -22,14 +22,16 @@ export default function Deadlines() {
   const upcoming = sorted.filter((d) => daysUntil(d.date) >= 0)
   const past = sorted.filter((d) => daysUntil(d.date) < 0).reverse()
 
-  function handleAdd(values) {
-    addDeadline(values)
+  // The form stays open if saving fails, so nothing typed is lost
+  async function handleAdd(values) {
+    const saved = await addDeadline(values)
+    if (!saved) return
     closeAddForm()
   }
 
-  function handleUpdate(id, values) {
-    updateDeadline(id, values)
-    stopEditing()
+  async function handleUpdate(id, values) {
+    const saved = await updateDeadline(id, values)
+    if (saved) stopEditing()
   }
 
   const renderList = (list) => (

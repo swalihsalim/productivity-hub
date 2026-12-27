@@ -12,12 +12,13 @@ export default function DeadlineForm({ deadline, onSave, onCancel }) {
     date: deadline?.date ?? '',
   })
   const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
 
   function handleChange(event) {
     setValues({ ...values, [event.target.name]: event.target.value })
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const title = values.title.trim()
     if (title === '') {
@@ -25,7 +26,10 @@ export default function DeadlineForm({ deadline, onSave, onCancel }) {
     } else if (values.date === '') {
       setError('Enter a date.')
     } else {
-      onSave({ ...values, title, subject: values.subject.trim() })
+      setError('')
+      setSaving(true)
+      await onSave({ ...values, title, subject: values.subject.trim() })
+      setSaving(false)
     }
   }
 
@@ -61,7 +65,7 @@ export default function DeadlineForm({ deadline, onSave, onCancel }) {
       )}
 
       <div className="mt-5 flex gap-3">
-        <button type="submit" className={primaryButton}>
+        <button type="submit" disabled={saving} className={`${primaryButton} disabled:opacity-60`}>
           Save deadline
         </button>
         <button type="button" onClick={onCancel} className={secondaryButton}>

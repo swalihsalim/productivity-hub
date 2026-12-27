@@ -25,17 +25,19 @@ export default function Tasks() {
   const { test } = filters.find((f) => f.label === filter)
   const visible = tasks.filter((task) => test(task) && matchesPriority(task)).sort(compareTasks)
 
-  function handleAdd(values) {
-    addTask(values)
+  // The form stays open if saving fails, so nothing typed is lost
+  async function handleAdd(values) {
+    const saved = await addTask({ ...values, completedAt: null })
+    if (!saved) return
     // Clear the filters so the new task is always visible
     setFilter('All')
     setPriority('Any')
     closeAddForm()
   }
 
-  function handleUpdate(id, values) {
-    updateTask(id, values)
-    stopEditing()
+  async function handleUpdate(id, values) {
+    const saved = await updateTask(id, values)
+    if (saved) stopEditing()
   }
 
   function handleToggle(task) {

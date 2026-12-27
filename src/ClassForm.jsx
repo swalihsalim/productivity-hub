@@ -13,6 +13,7 @@ export default function ClassForm({ item, classes, onSave, onCancel }) {
     room: item?.room ?? '',
   })
   const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
 
   const hasValidTimes = values.start !== '' && values.end > values.start
   const overlaps = hasValidTimes ? findOverlaps({ ...values, id: item?.id }, classes) : []
@@ -23,7 +24,7 @@ export default function ClassForm({ item, classes, onSave, onCancel }) {
     setValues({ ...values, [name]: name === 'day' ? Number(value) : value })
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const subject = values.subject.trim()
     if (subject === '') {
@@ -33,7 +34,10 @@ export default function ClassForm({ item, classes, onSave, onCancel }) {
     } else if (!hasValidTimes) {
       setError('The end time must be after the start time.')
     } else {
-      onSave({ ...values, subject, room: values.room.trim() })
+      setError('')
+      setSaving(true)
+      await onSave({ ...values, subject, room: values.room.trim() })
+      setSaving(false)
     }
   }
 
@@ -89,7 +93,7 @@ export default function ClassForm({ item, classes, onSave, onCancel }) {
       )}
 
       <div className="mt-5 flex gap-3">
-        <button type="submit" className={primaryButton}>
+        <button type="submit" disabled={saving} className={`${primaryButton} disabled:opacity-60`}>
           Save class
         </button>
         <button type="button" onClick={onCancel} className={secondaryButton}>

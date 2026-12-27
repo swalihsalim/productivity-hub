@@ -1,4 +1,8 @@
+import { useContext } from 'react'
 import { NavLink, Outlet } from 'react-router'
+import SaveError from './SaveError'
+import { DataContext } from './dataContext'
+import { muted, primaryButton } from './styles'
 
 const navItems = [
   { label: 'Dashboard', path: '/' },
@@ -22,6 +26,8 @@ const phoneLink = ({ isActive }) =>
   }`
 
 export default function Layout() {
+  const { loaded, loadFailed, reload } = useContext(DataContext)
+
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
       <aside className="hidden md:block w-60 shrink-0 p-6 bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800">
@@ -37,8 +43,19 @@ export default function Layout() {
 
       {/* The extra bottom padding keeps content clear of the phone menu */}
       <main className="min-w-0 flex-1 p-6 pb-24 md:p-10">
-        <Outlet />
+        {loaded && <Outlet />}
+        {!loaded && !loadFailed && <p className={muted}>Loading your data</p>}
+        {loadFailed && (
+          <div role="alert">
+            <p className="mb-4">Your data could not be loaded. Check your connection and try again.</p>
+            <button onClick={reload} className={primaryButton}>
+              Try again
+            </button>
+          </div>
+        )}
       </main>
+
+      <SaveError />
 
       <nav className="fixed inset-x-0 bottom-0 flex border-t border-slate-200 bg-white md:hidden dark:border-slate-800 dark:bg-slate-900">
         {navItems.map((item) => (
