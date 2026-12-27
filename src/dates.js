@@ -16,6 +16,13 @@ export function isOverdue(task) {
   return !task.completedAt && task.due !== '' && task.due < dayFromToday(0)
 }
 
+// Weeks start on Monday. getDay() counts from Sunday, so it is shifted by one.
+export function isCompletedThisWeek(task) {
+  if (!task.completedAt) return false
+  const daysSinceMonday = (new Date().getDay() + 6) % 7
+  return toDateText(new Date(task.completedAt)) >= dayFromToday(-daysSinceMonday)
+}
+
 export function formatDue(due) {
   if (due === '') return 'No date'
   if (due === dayFromToday(0)) return 'Today'

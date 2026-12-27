@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router'
 import PageHeader from '../PageHeader'
 import TaskForm from '../TaskForm'
 import TaskRow from '../TaskRow'
+import { compareTasks } from '../compareTasks'
 import { isOverdue } from '../dates'
 import { card, muted, primaryButton } from '../styles'
 import { useTasks } from '../useTasks'
@@ -13,21 +14,6 @@ const filters = [
   { label: 'Overdue', test: isOverdue },
   { label: 'Done', test: (task) => task.completedAt !== null },
 ]
-
-const priorityOrder = { High: 0, Medium: 1, Low: 2 }
-
-// Unfinished tasks first, by due date and then priority. Finished tasks last, newest first.
-function compareTasks(a, b) {
-  if (a.completedAt && b.completedAt) return b.completedAt.localeCompare(a.completedAt)
-  if (a.completedAt) return 1
-  if (b.completedAt) return -1
-  if (a.due !== b.due) {
-    if (a.due === '') return 1
-    if (b.due === '') return -1
-    return a.due < b.due ? -1 : 1
-  }
-  return priorityOrder[a.priority] - priorityOrder[b.priority]
-}
 
 export default function Tasks() {
   const { tasks, addTask, updateTask, deleteTask } = useTasks()
