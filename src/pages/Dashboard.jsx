@@ -8,7 +8,7 @@ import { useTasks } from '../useTasks'
 
 const LIST_LIMIT = 5
 
-export default function Dashboard() {
+export default function Dashboard({ name }) {
   const { tasks } = useTasks()
   const { deadlines } = useDeadlines()
 
@@ -32,7 +32,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <PageHeader title={`${greeting()}, Swalih`} subtitle="Here's what's on your plate this week." />
+      <PageHeader title={name ? `${greeting()}, ${name}` : greeting()} subtitle="Here's what's on your plate this week." />
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
         {stats.map((s) => (

@@ -2,12 +2,13 @@
 
 A web app for students to keep tasks, timetable and deadlines in one place.
 
-**Status:** in development. All four screens work, and data is saved in the browser. The database design is ready, and connecting the app to it comes next.
+**Status:** in development. Accounts and all four screens work. Tasks, classes and deadlines are still saved in the browser, and moving them to the database comes next.
 
 ## Features
 
 **Working now**
 
+- Accounts: sign up with email confirmation, log in and log out
 - Dashboard with figures and an upcoming list calculated from your tasks and deadlines
 - Tasks: add, edit, complete, delete, and filter by status or priority
 - Timetable: classes laid out by day, with a warning when two overlap
@@ -17,8 +18,7 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 
 **Planned**
 
-- User accounts with Supabase Auth
-- PostgreSQL database with Row Level Security, so each user can access only their own data
+- Saving to a PostgreSQL database with Row Level Security, so each user can access only their own data
 - Deployment on Cloudflare Pages
 
 ## Built with
@@ -26,10 +26,16 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 - React and Vite
 - React Router
 - Tailwind CSS v4
+- Supabase (accounts and database)
 
 ## Run it locally
 
-You need [Node.js](https://nodejs.org) installed.
+You need [Node.js](https://nodejs.org) and a free [Supabase](https://supabase.com) project.
+
+1. In Supabase, paste `supabase/schema.sql` into the SQL Editor and run it once.
+2. In Supabase, open the URL settings under Authentication and set the Site URL to `http://localhost:5173`.
+3. Copy `.env.example` to `.env.local` and fill in your Project URL and publishable key.
+4. Install and start the app:
 
 ```powershell
 npm install
@@ -44,17 +50,20 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 | `npm run build` | Creates the production build in `dist` |
 | `npm run lint` | Checks the code for problems |
 
-## Database
+## Security
 
-`supabase/schema.sql` creates the tables and their Row Level Security rules. To set it up, create a project on [Supabase](https://supabase.com), paste the file into the SQL Editor and run it once. The app doesn't use the database yet.
+- Row Level Security rules in `supabase/schema.sql` limit each user to their own rows.
+- The app uses only the publishable key, which is meant to be visible in a browser. Secret keys never go in this project.
 
 ## Project structure
 
 | File | Purpose |
 |---|---|
-| `src/App.jsx` | Connects each address to its screen |
+| `src/App.jsx` | Shows the login screen, or the screen for the current address |
+| `src/supabase.js` | Connects to Supabase |
+| `src/useSession.js` | Tracks who is logged in |
 | `src/Layout.jsx` | Sidebar, phone menu and page frame |
-| `src/PageHeader.jsx` | Title and theme buttons at the top of each screen |
+| `src/PageHeader.jsx` | Title, theme buttons and log out at the top of each screen |
 | `src/pages/` | One file per screen |
 | `src/TaskForm.jsx` | Form for adding and editing a task |
 | `src/TaskRow.jsx` | One task in the list |
