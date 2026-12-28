@@ -2,7 +2,7 @@
 
 A web app for students to keep tasks, timetable and deadlines in one place.
 
-**Live site:** https://productivity-hub.swalihsalim25.workers.dev (click **Try the demo**, no account needed)
+**Live site:** https://productivity-hub-seven.vercel.app (click **Try the demo**, no account needed)
 
 **Status:** working and online. New sign ups are limited until an email service is added, because Supabase's built-in one only sends to the project's team.
 
@@ -30,7 +30,7 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 - React Router
 - Tailwind CSS v4
 - Supabase (accounts and database)
-- Cloudflare Workers (hosting)
+- Vercel (hosting)
 
 ## Run it locally
 
@@ -56,22 +56,20 @@ Then open the address shown in the terminal, usually http://localhost:5173.
 
 ## Put it online
 
-The app is a static site, hosted on Cloudflare Workers. `wrangler.jsonc` tells Cloudflare which files to serve. Connect the GitHub repository in Cloudflare, then use these settings:
+The app is a static site, hosted on Vercel. Every push to `main` updates it.
 
-| Cloudflare setting | Value |
-|---|---|
-| Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
-| Build variables and secrets | `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` |
+1. In Vercel, import the GitHub repository. Vercel recognises Vite, so the build settings can stay as they are.
+2. Before deploying, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as environment variables.
+3. Deploy.
 
-The two values must be build variables. Cloudflare's other "Variables and Secrets" section is not visible to the build.
+`vercel.json` sends addresses like `/tasks` to the app, so refreshing a page works, and sets the security headers.
 
 After the first deployment, set the Site URL in Supabase to the new address, and add `http://localhost:5173` to the Redirect URLs so email links still work locally.
 
 ## Security
 
 - Row Level Security rules in `supabase/schema.sql` limit each user to their own rows.
-- `public/_headers` stops other websites from embedding the app, which protects the login page.
+- `vercel.json` stops other websites from embedding the app, which protects the login page.
 - The app uses only the publishable key, which is meant to be visible in a browser. Secret keys never go in this project.
 
 ## Project structure
@@ -105,4 +103,4 @@ After the first deployment, set the Site URL in Supabase to the new address, and
 | `src/useTheme.js` | Applies and saves the theme |
 | `src/index.css` | Tailwind setup and the dark mode rule |
 | `supabase/schema.sql` | Database tables and security rules |
-| `wrangler.jsonc` | Cloudflare hosting settings |
+| `vercel.json` | Vercel hosting settings |
