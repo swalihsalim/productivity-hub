@@ -6,6 +6,20 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 
 **Status:** working and online. New sign ups are limited until an email service is added, because Supabase's built-in one only sends to the project's team.
 
+## Screenshots
+
+These use the sample data from the demo.
+
+![Dashboard with task figures and upcoming tasks](docs/screenshots/dashboard.png)
+
+| Tasks | Timetable in dark mode |
+|---|---|
+| ![Task list with filters, priorities and due dates](docs/screenshots/tasks.png) | ![Weekly timetable with a warning on two overlapping classes](docs/screenshots/timetable-dark.png) |
+
+On a phone:
+
+<img src="docs/screenshots/phone.png" alt="Task list on a phone with the bottom menu" width="280">
+
 ## Features
 
 **Working now**
@@ -104,3 +118,4 @@ After the first deployment, set the Site URL in Supabase to the new address, and
 | `src/index.css` | Tailwind setup and the dark mode rule |
 | `supabase/schema.sql` | Database tables and security rules |
 | `vercel.json` | Vercel hosting settings |
+| `docs/screenshots/` | Images used in this README |
