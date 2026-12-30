@@ -10,7 +10,7 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 
 These use the sample data from the demo.
 
-![Dashboard with task figures and upcoming tasks](docs/screenshots/dashboard.png)
+![Dashboard with task figures and a graph of completed tasks](docs/screenshots/dashboard.png)
 
 | Tasks | Timetable in dark mode |
 |---|---|
@@ -28,6 +28,7 @@ On a phone:
 - Accounts: sign up with email confirmation, log in, log out and password reset
 - Data saved in PostgreSQL, with Row Level Security so each user can access only their own
 - Dashboard with figures and an upcoming list calculated from your tasks and deadlines
+- Work done graph: tasks completed on each of the last 14 days
 - Tasks: add, edit, complete, delete, and filter by status or priority
 - Timetable: classes laid out by day, with a warning when two overlap
 - Deadlines: exams and submissions with the days left, nearest first
@@ -97,6 +98,7 @@ After the first deployment, set the Site URL in Supabase to the new address, and
 | `src/Layout.jsx` | Sidebar, phone menu and page frame |
 | `src/PageHeader.jsx` | Title, theme buttons and log out at the top of each screen |
 | `src/pages/` | One file per screen |
+| `src/WorkDoneChart.jsx` | Graph of tasks completed per day |
 | `src/TaskForm.jsx` | Form for adding and editing a task |
 | `src/TaskRow.jsx` | One task in the list |
 | `src/ClassForm.jsx` | Form for adding and editing a class |

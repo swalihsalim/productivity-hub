@@ -23,6 +23,18 @@ export function isCompletedThisWeek(task) {
   return toDateText(new Date(task.completedAt)) >= dayFromToday(-daysSinceMonday)
 }
 
+// Gives [{ date, count }] for the last few days, oldest first and ending today
+export function completedPerDay(tasks, numberOfDays) {
+  const completedDates = tasks
+    .filter((task) => task.completedAt)
+    .map((task) => toDateText(new Date(task.completedAt)))
+
+  return Array.from({ length: numberOfDays }, (_, i) => {
+    const date = dayFromToday(i - numberOfDays + 1)
+    return { date, count: completedDates.filter((d) => d === date).length }
+  })
+}
+
 // Example: 'Wed 30 Dec', with the year added when it is not this year
 export function formatDate(dateText) {
   const [year, month, day] = dateText.split('-').map(Number)

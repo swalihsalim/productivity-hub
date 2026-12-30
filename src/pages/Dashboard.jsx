@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import PageHeader from '../PageHeader'
+import WorkDoneChart from '../WorkDoneChart'
 import { compareTasks } from '../compareTasks'
 import { dayFromToday, daysUntil, formatDue, greeting, isCompletedThisWeek, isOverdue } from '../dates'
 import { card, muted, primaryButton, priorityStyle } from '../styles'
@@ -43,6 +44,8 @@ export default function Dashboard({ name }) {
           </div>
         ))}
       </section>
+
+      <WorkDoneChart tasks={tasks} />
 
       <section className={card}>
         <div className="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">

@@ -1,7 +1,11 @@
 import { dayFromToday } from './dates'
 
 // Sample data for the demo. Dates are worked out from today, so it never looks old.
-const now = new Date().toISOString()
+function daysAgo(days) {
+  const date = new Date()
+  date.setDate(date.getDate() - days)
+  return date.toISOString()
+}
 
 const task = (id, title, subject, priority, due, completedAt = null) => ({
   id,
@@ -19,8 +23,19 @@ export const demoTasks = [
   task('t4', 'Read chapter 3', 'Statistics', 'Low', dayFromToday(2)),
   task('t5', 'Prepare seminar slides', 'Machine Learning', 'High', dayFromToday(4)),
   task('t6', 'Revise SQL joins', 'Databases', 'Medium', ''),
-  task('t7', 'Email project guide', 'Project', 'High', dayFromToday(0), now),
-  task('t8', 'Install Jupyter', 'Programming', 'Low', '', now),
+  task('t7', 'Email project guide', 'Project', 'High', dayFromToday(0), daysAgo(0)),
+  task('t8', 'Install Jupyter', 'Programming', 'Low', '', daysAgo(0)),
+  task('t9', 'Write SQL practice queries', 'Databases', 'Medium', '', daysAgo(1)),
+  task('t10', 'Summarise lecture 6', 'Statistics', 'Low', '', daysAgo(2)),
+  task('t11', 'Clean the survey dataset', 'Project', 'High', '', daysAgo(2)),
+  task('t12', 'Practise matrix methods', 'Maths', 'Medium', '', daysAgo(2)),
+  task('t13', 'Read regression notes', 'Machine Learning', 'Medium', '', daysAgo(4)),
+  task('t14', 'Fix sorting program', 'Programming', 'High', '', daysAgo(5)),
+  task('t15', 'Plan seminar topic', 'Machine Learning', 'Low', '', daysAgo(5)),
+  task('t16', 'Solve probability exercises', 'Statistics', 'Medium', '', daysAgo(8)),
+  task('t17', 'Draw the ER diagram', 'Databases', 'High', '', daysAgo(9)),
+  task('t18', 'Submit project proposal', 'Project', 'High', '', daysAgo(9)),
+  task('t19', 'Set up GitHub repository', 'Project', 'Low', '', daysAgo(12)),
 ]
 
 const lesson = (id, subject, day, start, end, room) => ({ id, subject, day, start, end, room })
