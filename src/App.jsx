@@ -8,6 +8,7 @@ import Deadlines from './pages/Deadlines'
 import Login from './pages/Login'
 import NewPassword from './pages/NewPassword'
 import NotFound from './pages/NotFound'
+import Study from './pages/Study'
 import Tasks from './pages/Tasks'
 import Timetable from './pages/Timetable'
 import { openedResetLink } from './supabase'
@@ -21,6 +22,7 @@ function Screens({ name }) {
         <Route path="/tasks" element={<Tasks />} />
         <Route path="/timetable" element={<Timetable />} />
         <Route path="/deadlines" element={<Deadlines />} />
+        <Route path="/study" element={<Study />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
@@ -59,7 +61,7 @@ export default function App() {
 
   return (
     // The key gives each account a fresh start, so no data carries over between users
-    <DataProvider key={session.user.id}>
+    <DataProvider key={session.user.id} userId={session.user.id}>
       <Screens name={session.user.user_metadata.name} />
     </DataProvider>
   )

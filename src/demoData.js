@@ -58,3 +58,21 @@ export const demoDeadlines = [
   deadline('d3', 'Mini project report', 'Project', 'Project', dayFromToday(15)),
   deadline('d4', 'Maths quiz', 'Maths', 'Exam', dayFromToday(-5)),
 ]
+
+const study = (id, subject, daysBack, minutes) => ({ id, subject, date: dayFromToday(-daysBack), minutes })
+
+// Oldest first, the same order the database gives
+export const demoStudySessions = [
+  study('s1', 'Statistics', 12, 60),
+  study('s2', 'Maths', 10, 90),
+  study('s3', 'Databases', 9, 120),
+  study('s4', 'Programming', 8, 45),
+  study('s5', 'Machine Learning', 6, 75),
+  study('s6', 'Maths', 5, 60),
+  study('s7', 'Programming', 5, 90),
+  study('s8', 'Statistics', 4, 40),
+  study('s9', 'Databases', 2, 105),
+  study('s10', 'Machine Learning', 1, 60),
+  study('s11', 'Maths', 1, 75),
+  study('s12', 'Statistics', 0, 50),
+]

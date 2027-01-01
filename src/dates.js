@@ -1,6 +1,6 @@
 // Dates are kept as 'YYYY-MM-DD' text, which sorts and compares correctly.
 // toISOString() is avoided because it gives the UTC date, which can be a day off.
-function toDateText(date) {
+export function toDateText(date) {
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')
   return `${date.getFullYear()}-${month}-${day}`
@@ -17,22 +17,30 @@ export function isOverdue(task) {
 }
 
 // Weeks start on Monday. getDay() counts from Sunday, so it is shifted by one.
-export function isCompletedThisWeek(task) {
-  if (!task.completedAt) return false
+export function startOfWeek() {
   const daysSinceMonday = (new Date().getDay() + 6) % 7
-  return toDateText(new Date(task.completedAt)) >= dayFromToday(-daysSinceMonday)
+  return dayFromToday(-daysSinceMonday)
 }
 
-// Gives [{ date, count }] for the last few days, oldest first and ending today
+export function isCompletedThisWeek(task) {
+  return Boolean(task.completedAt) && toDateText(new Date(task.completedAt)) >= startOfWeek()
+}
+
+// The dates of the last few days, oldest first and ending today
+export function lastDays(numberOfDays) {
+  return Array.from({ length: numberOfDays }, (_, i) => dayFromToday(i - numberOfDays + 1))
+}
+
+// Gives [{ date, value }] for the last few days, with value as the number of tasks completed
 export function completedPerDay(tasks, numberOfDays) {
   const completedDates = tasks
     .filter((task) => task.completedAt)
     .map((task) => toDateText(new Date(task.completedAt)))
 
-  return Array.from({ length: numberOfDays }, (_, i) => {
-    const date = dayFromToday(i - numberOfDays + 1)
-    return { date, count: completedDates.filter((d) => d === date).length }
-  })
+  return lastDays(numberOfDays).map((date) => ({
+    date,
+    value: completedDates.filter((d) => d === date).length,
+  }))
 }
 
 // Example: 'Wed 30 Dec', with the year added when it is not this year

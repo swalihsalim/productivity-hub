@@ -9,6 +9,7 @@ const navItems = [
   { label: 'Tasks', path: '/tasks' },
   { label: 'Timetable', path: '/timetable' },
   { label: 'Deadlines', path: '/deadlines' },
+  { label: 'Study time', path: '/study' },
 ]
 
 const sidebarLink = ({ isActive }) =>

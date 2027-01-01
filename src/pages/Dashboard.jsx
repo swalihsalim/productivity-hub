@@ -1,10 +1,12 @@
 import { Link } from 'react-router'
 import PageHeader from '../PageHeader'
+import StudyTimeChart from '../StudyTimeChart'
 import WorkDoneChart from '../WorkDoneChart'
 import { compareTasks } from '../compareTasks'
 import { dayFromToday, daysUntil, formatDue, greeting, isCompletedThisWeek, isOverdue } from '../dates'
 import { card, muted, primaryButton, priorityStyle } from '../styles'
 import { useDeadlines } from '../useDeadlines'
+import { useStudySessions } from '../useStudySessions'
 import { useTasks } from '../useTasks'
 
 const LIST_LIMIT = 5
@@ -12,6 +14,7 @@ const LIST_LIMIT = 5
 export default function Dashboard({ name }) {
   const { tasks } = useTasks()
   const { deadlines } = useDeadlines()
+  const { sessions } = useStudySessions()
 
   const unfinished = tasks.filter((task) => !task.completedAt).sort(compareTasks)
   const upcoming = unfinished.slice(0, LIST_LIMIT)
@@ -45,7 +48,10 @@ export default function Dashboard({ name }) {
         ))}
       </section>
 
-      <WorkDoneChart tasks={tasks} />
+      <div className="mb-10 grid gap-4 lg:grid-cols-2">
+        <WorkDoneChart tasks={tasks} />
+        <StudyTimeChart sessions={sessions} />
+      </div>
 
       <section className={card}>
         <div className="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { DataContext } from './dataContext'
-import { demoClasses, demoDeadlines, demoTasks } from './demoData'
+import { demoClasses, demoDeadlines, demoStudySessions, demoTasks } from './demoData'
+import { useStudyTimer } from './useStudyTimer'
 
 // Works like useTable, but keeps everything in memory and never contacts the database
 function useDemoList(sampleItems) {
@@ -30,6 +31,8 @@ export default function DemoProvider({ onLeave, children }) {
     tasks: useDemoList(demoTasks),
     classes: useDemoList(demoClasses),
     deadlines: useDemoList(demoDeadlines),
+    studySessions: useDemoList(demoStudySessions),
+    studyTimer: useStudyTimer(),
     loaded: true,
     isDemo: true,
     leave: onLeave,

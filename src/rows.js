@@ -42,3 +42,13 @@ export const deadlineRows = {
   }),
   toRow: ({ title, subject, type, date }) => ({ title, subject, type, due_date: date }),
 }
+
+export const studyRows = {
+  fromRow: (row) => ({
+    id: row.id,
+    subject: row.subject,
+    date: row.study_date,
+    minutes: row.minutes,
+  }),
+  toRow: ({ subject, date, minutes }) => ({ subject, study_date: date, minutes }),
+}

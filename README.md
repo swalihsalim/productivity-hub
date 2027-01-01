@@ -1,6 +1,6 @@
 # Student Productivity Hub
 
-A web app for students to keep tasks, timetable and deadlines in one place.
+A web app for students to keep tasks, timetable, deadlines and study time in one place.
 
 **Live site:** https://productivity-hub-seven.vercel.app (click **Try the demo**, no account needed)
 
@@ -10,7 +10,9 @@ A web app for students to keep tasks, timetable and deadlines in one place.
 
 These use the sample data from the demo.
 
-![Dashboard with task figures and a graph of completed tasks](docs/screenshots/dashboard.png)
+![Dashboard with task figures and graphs of completed tasks and study time](docs/screenshots/dashboard.png)
+
+![Study time screen with a timer, totals and a graph](docs/screenshots/study.png)
 
 | Tasks | Timetable in dark mode |
 |---|---|
@@ -29,6 +31,7 @@ On a phone:
 - Data saved in PostgreSQL, with Row Level Security so each user can access only their own
 - Dashboard with figures and an upcoming list calculated from your tasks and deadlines
 - Work done graph: tasks completed on each of the last 14 days
+- Study time: a timer that keeps going after a refresh, entries added by hand, and totals with a graph
 - Tasks: add, edit, complete, delete, and filter by status or priority
 - Timetable: classes laid out by day, with a warning when two overlap
 - Deadlines: exams and submissions with the days left, nearest first
@@ -51,7 +54,7 @@ On a phone:
 
 You need [Node.js](https://nodejs.org) and a free [Supabase](https://supabase.com) project.
 
-1. In Supabase, paste `supabase/schema.sql` into the SQL Editor and run it once.
+1. In Supabase, paste `supabase/schema.sql` into the SQL Editor and run it once. Then do the same with `supabase/study-time.sql`.
 2. In Supabase, open the URL settings under Authentication and set the Site URL to `http://localhost:5173`.
 3. Copy `.env.example` to `.env.local` and fill in your Project URL and publishable key.
 4. Install and start the app:
@@ -83,7 +86,7 @@ After the first deployment, set the Site URL in Supabase to the new address, and
 
 ## Security
 
-- Row Level Security rules in `supabase/schema.sql` limit each user to their own rows.
+- Row Level Security rules in the two `supabase/` files limit each user to their own rows.
 - `vercel.json` stops other websites from embedding the app, which protects the login page.
 - The app uses only the publishable key, which is meant to be visible in a browser. Secret keys never go in this project.
 
@@ -98,7 +101,11 @@ After the first deployment, set the Site URL in Supabase to the new address, and
 | `src/Layout.jsx` | Sidebar, phone menu and page frame |
 | `src/PageHeader.jsx` | Title, theme buttons and log out at the top of each screen |
 | `src/pages/` | One file per screen |
-| `src/WorkDoneChart.jsx` | Graph of tasks completed per day |
+| `src/DayChart.jsx` | Draws a graph with one bar per day |
+| `src/WorkDoneChart.jsx`, `src/StudyTimeChart.jsx` | The two graphs: tasks completed and time studied |
+| `src/StudyTimer.jsx`, `src/useStudyTimer.js` | The study timer |
+| `src/StudyForm.jsx` | Form for adding and editing study time |
+| `src/studyTime.js` | Adds up study time and formats it |
 | `src/TaskForm.jsx` | Form for adding and editing a task |
 | `src/TaskRow.jsx` | One task in the list |
 | `src/ClassForm.jsx` | Form for adding and editing a class |
@@ -108,7 +115,7 @@ After the first deployment, set the Site URL in Supabase to the new address, and
 | `src/DemoProvider.jsx`, `src/demoData.js` | The demo and its sample data |
 | `src/useTable.js` | Loads one database table and saves changes to it |
 | `src/rows.js` | Converts between database rows and app items |
-| `src/useTasks.js`, `src/useClasses.js`, `src/useDeadlines.js` | Give screens each kind of data |
+| `src/useTasks.js`, `src/useClasses.js`, `src/useDeadlines.js`, `src/useStudySessions.js` | Give screens each kind of data |
 | `src/SaveError.jsx` | Message shown when a change could not be saved |
 | `src/useAddEdit.js` | Tracks which form is open |
 | `src/timetable.js` | Day names and the overlap check |
@@ -119,5 +126,6 @@ After the first deployment, set the Site URL in Supabase to the new address, and
 | `src/useTheme.js` | Applies and saves the theme |
 | `src/index.css` | Tailwind setup and the dark mode rule |
 | `supabase/schema.sql` | Database tables and security rules |
+| `supabase/study-time.sql` | The study time table and its security rules |
 | `vercel.json` | Vercel hosting settings |
 | `docs/screenshots/` | Images used in this README |
